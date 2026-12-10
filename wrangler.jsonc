@@ -81,4 +81,7 @@
   //     ]
   //   }
   // }
+  "vars": {
+    "PAYLOAD_SERVER_URL": "https://rch-rugbychampagne-payload-sandbox.rch-evolucion.workers.dev",
+  },
 }
