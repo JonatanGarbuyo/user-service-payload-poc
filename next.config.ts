@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
+
+  experimental: {
+    cpus: 1,
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

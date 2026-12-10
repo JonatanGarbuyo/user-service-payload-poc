@@ -1,7 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "my-app",
+  "name": "rch-rugbychampagne-payload-sandbox",
+  "account_id": "36dfe74d532b3d8ac91483cef28ba72b",
   "compatibility_date": "2025-08-15",
   "compatibility_flags": [
     // Enable Node.js API
@@ -11,15 +12,19 @@
     // see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
     "global_fetch_strictly_public",
   ],
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
+
   "d1_databases": [
     {
       "binding": "D1",
-      "database_id": "DATABASE_ID",
-      "database_name": "my-app",
+      // "binding": "rch_rugbychampagne_payload_sandbox_db",
+      "database_id": "2de4e563-ad03-472a-9455-bcd604bd45f3",
+      "database_name": "rch-rugbychampagne-payload-sandbox-db",
       "remote": true,
     },
   ],
@@ -33,7 +38,9 @@
   "r2_buckets": [
     {
       "binding": "R2",
-      "bucket_name": "my-app",
+      // "binding": "rch_rugbychampagne_payload_sandbox_files",
+      "bucket_name": "rch-rugbychampagne-payload-sandbox-files",
+      "remote": false,
     },
     // Create a R2 binding with the binding name "NEXT_INC_CACHE_R2_BUCKET"
     // {
@@ -41,7 +48,6 @@
     //   "bucket_name": "<BUCKET_NAME>",
     // },
   ],
-
   // Here's how to configure an additional environment
   // It can be deployed with `CLOUDFLARE_ENV=staging pnpm run deploy`
   // "env": {
