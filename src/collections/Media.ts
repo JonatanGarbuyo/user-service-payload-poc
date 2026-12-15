@@ -3,7 +3,10 @@ import type { CollectionConfig } from 'payload'
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    read: () => true,
+    read: ({ req }) => Boolean(req.user && 'role' in req.user && (Array.isArray(req.user.role) ? req.user.role.includes('admin') : req.user.role === 'admin')),
+    create: ({ req }) => Boolean(req.user && 'role' in req.user && (Array.isArray(req.user.role) ? req.user.role.includes('admin') : req.user.role === 'admin')),
+    update: ({ req }) => Boolean(req.user && 'role' in req.user && (Array.isArray(req.user.role) ? req.user.role.includes('admin') : req.user.role === 'admin')),
+    delete: ({ req }) => Boolean(req.user && 'role' in req.user && (Array.isArray(req.user.role) ? req.user.role.includes('admin') : req.user.role === 'admin')),
   },
   fields: [
     {

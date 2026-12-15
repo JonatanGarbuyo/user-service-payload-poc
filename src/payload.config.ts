@@ -8,6 +8,8 @@ import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
 import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 
+import { betterAuthPlugin } from 'payload-auth/better-auth'
+import { admin } from 'better-auth/plugins'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 // import migrations from './db/migrations'
@@ -52,6 +54,10 @@ const cloudflareLogger = {
   silent: () => {},
 } as any // Use PayloadLogger type when it's exported
 
+const origin = 'http://localhost:3000'
+const secret = process.env.PAYLOAD_SECRET
+if (!secret || process.env.PROTOTYPE_LOCAL !== '1') throw new Error('Use the local prototype runner only')
+
 const cloudflare =
   isCLI || !isProduction
     ? await getCloudflareContextFromWrangler()
@@ -69,21 +75,35 @@ export default buildConfig({
   },
   collections: [Users, Media],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret,
+  telemetry: false,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: sqliteD1Adapter({
     binding: cloudflare.env.D1,
+    migrationDir: path.resolve(dirname, 'prototype-migrations'),
+    push: false,
   }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [
+    betterAuthPlugin({
+      users: { roles: ['user', 'admin'], adminRoles: ['admin'], allowedFields: ['name'] },
+      betterAuthOptions: {
+        baseURL: origin,
+        secret,
+        trustedOrigins: [origin],
+        emailAndPassword: { enabled: true },
+        session: { cookieCache: { enabled: false } },
+        plugins: [admin({ defaultRole: 'user' })],
+      },
+    }),
     r2Storage({
       bucket: cloudflare.env.R2,
       collections: { media: true },
     }),
   ],
-  serverURL: process.env.PAYLOAD_SERVER_URL || '',
+  serverURL: origin,
 })
 
 // Adapted from https://github.com/opennextjs/opennextjs-cloudflare/blob/d00b3a13e42e65aad76fba41774815726422cc39/packages/cloudflare/src/api/cloudflare-context.ts#L328C36-L328C46
@@ -91,9 +111,9 @@ function getCloudflareContextFromWrangler(): Promise<CloudflareContext> {
   return import(/* webpackIgnore: true */ `${'__wrangler'.replaceAll('_', '')}`).then(
     ({ getPlatformProxy }) =>
       getPlatformProxy({
-        environment: process.env.CLOUDFLARE_ENV,
-        remoteBindings: isProduction,
-        persist: !isProduction,
+        configPath: path.resolve(process.cwd(), 'wrangler.jsonc'),
+        remoteBindings: false,
+        persist: { path: path.resolve(process.cwd(), '.wrangler/state/v3') },
       } satisfies GetPlatformProxyOptions),
   )
 }

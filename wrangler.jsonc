@@ -1,87 +1,35 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
-  "name": "rch-rugbychampagne-payload-sandbox",
-  "account_id": "36dfe74d532b3d8ac91483cef28ba72b",
+  "name": "throwaway-payload-auth-local",
   "compatibility_date": "2025-08-15",
   "compatibility_flags": [
-    // Enable Node.js API
-    // see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag
     "nodejs_compat",
-    // Allow to fetch URLs in your app
-    // see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
-    "global_fetch_strictly_public",
+    "global_fetch_strictly_public"
   ],
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS",
+    "binding": "ASSETS"
   },
-
   "d1_databases": [
     {
       "binding": "D1",
-      // "binding": "rch_rugbychampagne_payload_sandbox_db",
-      "database_id": "2de4e563-ad03-472a-9455-bcd604bd45f3",
-      "database_name": "rch-rugbychampagne-payload-sandbox-db",
-      "remote": true,
-    },
-  ],
-  "services": [
-    // The service should match the "name" of your worker
-    // {
-    //   "binding": "WORKER_SELF_REFERENCE",
-    //   "service": "my-app"
-    // },
+      "database_id": "00000000-0000-4000-8000-000000000011",
+      "database_name": "throwaway-payload-auth-local-db",
+      "remote": false
+    }
   ],
   "r2_buckets": [
     {
       "binding": "R2",
-      // "binding": "rch_rugbychampagne_payload_sandbox_files",
-      "bucket_name": "rch-rugbychampagne-payload-sandbox-files",
-      "remote": false,
-    },
-    // Create a R2 binding with the binding name "NEXT_INC_CACHE_R2_BUCKET"
-    // {
-    //   "binding": "NEXT_INC_CACHE_R2_BUCKET",
-    //   "bucket_name": "<BUCKET_NAME>",
-    // },
+      "bucket_name": "throwaway-payload-auth-local-files",
+      "remote": false
+    }
   ],
-  // Here's how to configure an additional environment
-  // It can be deployed with `CLOUDFLARE_ENV=staging pnpm run deploy`
-  // "env": {
-  //   "staging": {
-  //     "name": "my-app-staging",
-  //     "d1_databases": [
-  //       {
-  //         "binding": "D1",
-  //         "database_id": "DATABASE_ID",
-  //         "database_name": "my-app-staging",
-  //         "remote": true
-  //       }
-  //     ],
-  //     "services": [
-  //       // The service should match the "name" of your worker
-  //       // {
-  //       //   "binding": "WORKER_SELF_REFERENCE",
-  //       //   "service": "my-app-staging"
-  //       // },
-  //     ],
-  //     "r2_buckets": [
-  //       {
-  //         "binding": "R2",
-  //         "bucket_name": "my-app-staging"
-  //       }
-  //       // Create a R2 binding with the binding name "NEXT_INC_CACHE_R2_BUCKET"
-  //       // {
-  //       //   "binding": "NEXT_INC_CACHE_R2_BUCKET",
-  //       //   "bucket_name": "<BUCKET_NAME>",
-  //       // },
-  //     ]
-  //   }
-  // }
   "vars": {
-    "PAYLOAD_SERVER_URL": "https://rch-rugbychampagne-payload-sandbox.rch-evolucion.workers.dev",
-  },
+    "PROTOTYPE_LOCAL": "1",
+    "PAYLOAD_SERVER_URL": "http://localhost:3000"
+  }
 }

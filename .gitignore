@@ -53,3 +53,5 @@ node_modules/
 # OpenNext
 .open-next
 .wrangler
+
+.prototype-local/
